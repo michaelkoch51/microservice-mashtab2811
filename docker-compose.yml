@@ -1,0 +1,98 @@
+version: '3.8'
+
+x-redis-common: &redis-common
+  image: redis:7-alpine
+  command: >
+    redis-server
+    --cluster-enabled yes
+    --cluster-config-file nodes.conf
+    --cluster-node-timeout 5000
+    --appendonly yes
+    --cluster-announce-ip ${ANNOUNCE_IP}
+    --cluster-announce-port ${REDIS_PORT}
+    --cluster-announce-bus-port ${BUS_PORT}
+  networks:
+    redis-cluster:
+      ipv4_address: ${STATIC_IP}
+  volumes:
+    - ./data/${REDIS_PORT}:/data
+
+services:
+  redis-7001:
+    <<: *redis-common
+    container_name: redis-7001
+    environment:
+      - REDIS_PORT=7001
+      - BUS_PORT=17001
+      - STATIC_IP=172.28.0.11
+      - ANNOUNCE_IP=172.28.0.11
+    ports:
+      - "7001:7001"
+      - "17001:17001"
+
+  redis-7002:
+    <<: *redis-common
+    container_name: redis-7002
+    environment:
+      - REDIS_PORT=7002
+      - BUS_PORT=17002
+      - STATIC_IP=172.28.0.12
+      - ANNOUNCE_IP=172.28.0.12
+    ports:
+      - "7002:7002"
+      - "17002:17002"
+
+  redis-7003:
+    <<: *redis-common
+    container_name: redis-7003
+    environment:
+      - REDIS_PORT=7003
+      - BUS_PORT=17003
+      - STATIC_IP=172.28.0.13
+      - ANNOUNCE_IP=172.28.0.13
+    ports:
+      - "7003:7003"
+      - "17003:17003"
+
+  redis-7004:
+    <<: *redis-common
+    container_name: redis-7004
+    environment:
+      - REDIS_PORT=7004
+      - BUS_PORT=17004
+      - STATIC_IP=172.28.0.14
+      - ANNOUNCE_IP=172.28.0.14
+    ports:
+      - "7004:7004"
+      - "17004:17004"
+
+  redis-7005:
+    <<: *redis-common
+    container_name: redis-7005
+    environment:
+      - REDIS_PORT=7005
+      - BUS_PORT=17005
+      - STATIC_IP=172.28.0.15
+      - ANNOUNCE_IP=172.28.0.15
+    ports:
+      - "7005:7005"
+      - "17005:17005"
+
+  redis-7006:
+    <<: *redis-common
+    container_name: redis-7006
+    environment:
+      - REDIS_PORT=7006
+      - BUS_PORT=17006
+      - STATIC_IP=172.28.0.16
+      - ANNOUNCE_IP=172.28.0.16
+    ports:
+      - "7006:7006"
+      - "17006:17006"
+
+networks:
+  redis-cluster:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.28.0.0/16
